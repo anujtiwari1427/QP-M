@@ -890,6 +890,18 @@ function renderQuestionBank() {
 
   document.getElementById('bank-count-badge').textContent = filtered.length;
 
+  if (!state.bankQuestions.length) {
+    container.innerHTML = `
+      <div class="start-bank">
+        <i data-lucide="file-text"></i>
+        <h2>Build your question bank</h2>
+        <p>Write your first question or import a file. Then use the plus button to add questions to your paper.</p>
+        <button class="btn-secondary" id="start-import">Import questions</button>
+      </div>`;
+    document.getElementById('start-import').onclick = () => document.getElementById('file-input').click();
+    window.lucide?.createIcons();
+    return;
+  }
   if (filtered.length === 0) {
     container.innerHTML = `
       <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
@@ -1046,6 +1058,11 @@ function showAddToSectionPopover(e, qId) {
   });
 
   document.body.appendChild(popover);
+  popover.style.maxHeight = '50dvh';
+  popover.style.overflowY = 'auto';
+  popover.style.maxWidth = '90vw';
+  popover.style.left = Math.max(8,Math.min(e.clientX,innerWidth-popover.offsetWidth-8))+'px';
+  popover.style.top = Math.max(8,Math.min(e.clientY,innerHeight-popover.offsetHeight-8))+'px';
 
   // Close when clicking outside
   const closePop = (ev) => {
