@@ -40,7 +40,7 @@ public class MainActivity extends Activity {
                 if(url.startsWith("https://generativelanguage.googleapis.com/v1beta/"))return null;
                 if(url.startsWith(ROOT)){
                     String name=url.substring(ROOT.length());
-                    if(name.matches("index[.]html|styles[.]css|(app|workspace|mobile|icons)[.]js")){
+                    if(name.matches("index[.]html|styles[.]css|(app|workspace|mobile|model|icons)[.]js")){
                         try{
                             String type=name.endsWith("html")?"text/html":name.endsWith("css")?"text/css":"application/javascript";
                             WebResourceResponse result=new WebResourceResponse(type,"UTF-8",getAssets().open(name));

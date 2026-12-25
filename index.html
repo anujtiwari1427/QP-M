@@ -74,7 +74,7 @@
               <i data-lucide="image"></i> Extract from Image
             </button>
             <button class="btn-secondary" id="btn-auto-generate" style="width: 100%; justify-content: center;">
-              <i data-lucide="cpu"></i> Auto-Generate Paper
+              <i data-lucide="cpu"></i> Build from bank
             </button>
             <button class="btn-secondary" id="btn-backup-restore" style="width: 100%; justify-content: center;">
               <i data-lucide="database"></i> Backup / Restore (JSON)
@@ -97,7 +97,7 @@
             <i data-lucide="menu"></i>
           </button>
           <div class="top-nav-title">
-            <h1 id="paper-main-title">New Question Paper</h1>
+            <h1 id="paper-main-title">AuraPaper</h1>
             <p id="paper-main-subtitle">Build, customize, and export printable exams</p>
           </div>
         </div>
@@ -112,6 +112,11 @@
       </header>
       
       <nav class="tools" aria-label="Teaching tools"><button data-page="overview">Dashboard</button><button data-page="scores">Scores</button><button data-page="books">Textbooks</button></nav>
+      <button id="model-open" class="model-launch">
+        <span class="paper-symbol"><i data-lucide="file-text"></i></span>
+        <span><strong>Generate a model paper</strong><small>Class 10 · Maths or Physics · Offline</small></span>
+        <i data-lucide="chevron-right"></i>
+      </button>
       <!-- Mobile View switcher tabs -->
       <div class="workspace-tabs" id="workspace-tabs">
         <button class="workspace-tab active" data-tab="bank">
@@ -142,7 +147,7 @@
           
           <!-- Bank filters -->
           <div class="bank-filters">
-            <div class="quick"><button class="btn-primary" id="new-question">＋ New question</button><button class="btn-secondary" id="build-paper">Auto build</button><button class="btn-secondary" id="filters" aria-expanded="false">Filters</button></div>
+            <div class="quick"><button class="btn-primary" id="new-question">＋ New question</button><button class="btn-secondary" id="build-paper">From bank</button><button class="btn-secondary" id="filters" aria-expanded="false">Filters</button></div>
             <div class="search-box">
               <i data-lucide="search"></i>
               <input type="text" id="search-input" placeholder="Search questions or topics...">
@@ -512,6 +517,24 @@
     </div>
   </div>
 
+  <dialog id="model" aria-labelledby="model-title">
+    <header><div><small>CLASS 10 &nbsp; / &nbsp; OFFLINE</small><h2 id="model-title">Model paper</h2></div>
+      <button id="model-close" aria-label="Close model paper">×</button></header>
+    <div class="model-body">
+      <label for="model-subject">Subject</label>
+      <select id="model-subject"><option>Mathematics</option><option>Physics</option></select>
+      <fieldset><legend>Total marks</legend>
+        <label><input type="radio" name="total" value="20" checked><span>20</span></label>
+        <label><input type="radio" name="total" value="30"><span>30</span></label>
+        <label><input type="radio" name="total" value="40"><span>40</span></label>
+      </fieldset>
+      <div class="model-summary" aria-live="polite"></div>
+      <div class="model-head"><strong>Question preview</strong><button id="shuffle">Reshuffle</button></div>
+      <div id="model-preview"></div>
+    </div>
+    <footer><p id="model-note"></p><button class="btn-primary" id="model-create">Use this paper</button></footer>
+  </dialog>
+
   <!-- AUTO GENERATE MODAL -->
   <div class="modal-overlay" id="auto-gen-modal-overlay">
     <div class="modal">
@@ -605,6 +628,7 @@
   <!-- Main JavaScript File -->
   <script src="app.js"></script>
   <script src="workspace.js"></script>
+  <script src="model.js"></script>
   <script src="mobile.js"></script>
 </body>
 </html>

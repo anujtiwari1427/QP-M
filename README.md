@@ -1,8 +1,10 @@
-**[Download AuraPaper.apk](https://raw.githubusercontent.com/anujtiwari1427/QP-M/main/AuraPaper.apk)** · Android 8.0 or later
+**[Download AuraPaper.apk](https://raw.githubusercontent.com/anujtiwari1427/QP-M/main/AuraPaper.apk)** · Version 1.1 · Android 8.0 or later with an updated Android System WebView
 
 # QP-M — AuraPaper Question Paper Maker
 
-A premium, AI-powered web application for creating professional examination papers from images and PDFs.
+Select **Generate a model paper** for offline Class 10 Mathematics or Physics practice. Choose 20, 30 or 40 marks, review or reshuffle the questions, then select **Use this paper**. Turn on **Show Answer Key** in Preview to include solutions. These are practice templates, not official board papers.
+
+Use **From bank** for custom subjects and imported questions.
 
 ![AuraPaper Banner](https://img.shields.io/badge/AuraPaper-Question%20Paper%20Maker-6366f1?style=for-the-badge&logo=file-text)
 

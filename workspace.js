@@ -137,7 +137,7 @@
     template.download='scores.csv';
     if (!scores.length) return;
     button(actions,'Clear',()=>{scores=[];show('scores');});
-    tiles(body,{'Students':scores.length,'Lowest':scores[0].pct.toFixed(1)+'%','Highest':scores.at(-1).pct.toFixed(1)+'%'});
+    tiles(body,{'Students':scores.length,'Lowest':scores[0].pct.toFixed(1)+'%','Highest':scores[scores.length-1].pct.toFixed(1)+'%'});
     const query=make(body,'input');
     query.placeholder='Search by student name';
     query.setAttribute('aria-label',query.placeholder);

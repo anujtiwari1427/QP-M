@@ -3,8 +3,8 @@
 let state = {
   bankQuestions: [],
   paperMeta: {
-    school: "Apex Academy of Sciences",
-    exam: "Terminal Examination 2026",
+    school: "",
+    exam: "New question paper",
     subject: "General Science & Mathematics",
     grade: "Class X",
     time: "3 Hours",
@@ -48,6 +48,7 @@ let currentExtractMime = null; // mime type for image extraction
 document.addEventListener('DOMContentLoaded', () => {
   loadState();
   initTheme();
+  if(localStorage.getItem("aura_paper_meta")) document.getElementById("paper-main-title").textContent = state.paperMeta.exam || "AuraPaper";
   setupEventListeners();
   populateFilters();
   renderQuestionBank();
@@ -161,7 +162,7 @@ function setupEventListeners() {
       if (key === 'targetMarks') {
         renderStats();
       }
-      saveState();
+      localStorage.setItem('aura_paper_meta', JSON.stringify(state.paperMeta));
       
       // Update page headers dynamically
       if (id === 'meta-exam') {
@@ -172,7 +173,7 @@ function setupEventListeners() {
 
   document.getElementById('meta-instructions').addEventListener('input', (e) => {
     state.paperMeta.instructions = e.target.value.split('\n').filter(i => i.trim() !== '');
-    saveState();
+    localStorage.setItem('aura_paper_meta', JSON.stringify(state.paperMeta));
   });
 
   // API Key actions
@@ -1111,6 +1112,7 @@ function deleteQuestion(qId) {
 
 // Canvas Editor UI updates
 function renderPaperCanvas() {
+  const byId = new Map(state.bankQuestions.map(q=>[q.id,q]));
   const container = document.getElementById('paper-sections-container');
   container.innerHTML = "";
 
@@ -1161,7 +1163,7 @@ function renderPaperCanvas() {
       `;
     } else {
       sec.questionIds.forEach((qId, qIdx) => {
-        const q = state.bankQuestions.find(item => item.id === qId);
+        const q = byId.get(qId);
         if (!q) return; // safeguard
 
         const qItem = document.createElement('div');
@@ -1308,6 +1310,7 @@ function renderPaperCanvas() {
 
 // Calculate Stats and Ratio meters
 function renderStats() {
+  const byId = new Map(state.bankQuestions.map(q=>[q.id,q]));
   let count = 0;
   let totalMarks = 0;
   let easyCount = 0;
@@ -1316,7 +1319,7 @@ function renderStats() {
 
   state.paperSections.forEach(sec => {
     sec.questionIds.forEach(qId => {
-      const q = state.bankQuestions.find(item => item.id === qId);
+      const q = byId.get(qId);
       if (q) {
         count++;
         totalMarks += q.marks;
