@@ -1,6 +1,3 @@
-// Initialize PDF.js
-const pdfjsLib = window['pdfjs-dist/build/pdf'];
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 // Application State
 let state = {
@@ -58,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderStats();
   
   // Create icons
-  lucide.createIcons();
+  window.lucide?.createIcons();
 });
 
 // Load & Save State to LocalStorage
@@ -136,7 +133,11 @@ function setupEventListeners() {
   document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
 
   // Filters
-  document.getElementById('search-input').addEventListener('input', renderQuestionBank);
+  let searchTimer;
+  document.getElementById("search-input").addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderQuestionBank, 140);
+  });
   document.getElementById('filter-subject').addEventListener('change', renderQuestionBank);
   document.getElementById('filter-difficulty').addEventListener('change', renderQuestionBank);
   document.getElementById('filter-type').addEventListener('change', renderQuestionBank);
@@ -263,7 +264,7 @@ function setupEventListeners() {
     imgThumb.src = '';
     imgPreview.style.display = 'none';
     imgPlaceholder.style.display = 'flex';
-    lucide.createIcons();
+    window.lucide?.createIcons();
   });
 
   // Document Upload Zone handlers inside question modal
@@ -297,7 +298,7 @@ function setupEventListeners() {
     currentModalDoc = null;
     docPreviewContainer.style.display = 'none';
     docPlaceholder.style.display = 'flex';
-    lucide.createIcons();
+    window.lucide?.createIcons();
   });
 
   // Auto generate action
@@ -472,7 +473,7 @@ function setupEventListeners() {
           } else {
             icon.setAttribute('data-lucide', 'chevron-left');
           }
-          lucide.createIcons();
+          window.lucide?.createIcons();
         }
       }
     });
@@ -550,7 +551,7 @@ function updateKeyStatus(hasKey) {
     btn.classList.remove('success');
     btn.innerHTML = '<i data-lucide="key"></i>';
   }
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 // Theme Toggle Helper
@@ -558,7 +559,7 @@ function toggleTheme() {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   initTheme();
   saveState();
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 // Dropdown filter population
@@ -896,11 +897,15 @@ function renderQuestionBank() {
         No questions matched your filters.
       </div>
     `;
-    lucide.createIcons();
+    window.lucide?.createIcons();
     return;
   }
 
-  filtered.forEach(q => {
+  let offset = 0;
+  function appendPage() {
+    const batch = filtered.slice(offset, offset + 40);
+    offset += batch.length;
+    batch.forEach(q => {
     const card = document.createElement('div');
     card.className = "question-card";
     card.draggable = true;
@@ -977,7 +982,16 @@ function renderQuestionBank() {
     container.appendChild(card);
   });
 
-  lucide.createIcons();
+    if (offset < filtered.length) {
+      const more = document.createElement("button");
+      more.className = "btn-secondary";
+      more.textContent = "Show more · " + (filtered.length - offset) + " remaining";
+      more.onclick = () => { more.remove(); appendPage(); };
+      container.append(more);
+    }
+    window.lucide?.createIcons();
+  }
+  appendPage();
 }
 
 // Direct action add popover
@@ -1091,7 +1105,7 @@ function renderPaperCanvas() {
         <p style="font-size: 0.8125rem;">Add a new section, then drag questions from the Question Bank into it.</p>
       </div>
     `;
-    lucide.createIcons();
+    window.lucide?.createIcons();
     return;
   }
 
@@ -1272,7 +1286,7 @@ function renderPaperCanvas() {
     }
   });
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 // Calculate Stats and Ratio meters
@@ -1346,7 +1360,7 @@ function showToast(message, type = "info") {
   `;
 
   container.appendChild(toast);
-  lucide.createIcons();
+  window.lucide?.createIcons();
 
   // Trigger animations
   setTimeout(() => toast.classList.add('active'), 50);

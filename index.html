@@ -13,11 +13,6 @@
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
   
-  <!-- PDF.js CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  
-  <!-- Tesseract.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -117,11 +112,12 @@
             <i data-lucide="sun"></i>
           </button>
           <button class="btn-primary" id="btn-preview-paper">
-            <i data-lucide="eye"></i> Print & Export Preview
+            <i data-lucide="eye"></i> Preview
           </button>
         </div>
       </header>
       
+      <nav class="tools" aria-label="Teaching tools"><button data-page="overview">Dashboard</button><button data-page="scores">Scores</button><button data-page="books">Textbooks</button></nav>
       <!-- Mobile View switcher tabs -->
       <div class="workspace-tabs" id="workspace-tabs">
         <button class="workspace-tab active" data-tab="bank">
@@ -613,5 +609,6 @@
 
   <!-- Main JavaScript File -->
   <script src="app.js"></script>
+  <script src="workspace.js"></script>
 </body>
 </html>
