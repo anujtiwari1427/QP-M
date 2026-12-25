@@ -1,4 +1,4 @@
-**[Download AuraPaper.apk](https://raw.githubusercontent.com/anujtiwari1427/QP-M/main/AuraPaper.apk)** · Version 1.1 · Android 8.0 or later with an updated Android System WebView
+**[Download AuraPaper.apk](https://raw.githubusercontent.com/anujtiwari1427/QP-M/main/AuraPaper.apk)** · Version 1.2 · Android 8.0 or later with an updated Android System WebView
 
 # QP-M — AuraPaper Question Paper Maker
 

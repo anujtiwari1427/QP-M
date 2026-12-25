@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AuraPaper — Premium Question Paper Maker</title>
+  <title>AuraPaper — Question paper editor</title>
   
   <script src="icons.js"></script>
-  <meta name="theme-color" content="#112630">
+  <meta name="theme-color" content="#101010">
   
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -18,7 +18,7 @@
     <aside class="sidebar" id="app-sidebar">
       <div class="sidebar-header">
         <div class="logo">
-          <i data-lucide="sparkles"></i>
+          <i data-lucide="papers"></i>
           <span>AuraPaper</span>
         </div>
         <button class="btn-icon-link" id="btn-toggle-sidebar" title="Toggle Sidebar">
@@ -33,7 +33,7 @@
           <div class="dropzone" id="upload-dropzone">
             <i data-lucide="file-up" class="dropzone-icon"></i>
             <span class="dropzone-text">Import questions</span>
-            <span class="dropzone-subtext">Drag & drop or browse</span>
+            <span class="dropzone-subtext">Choose a file or drop it here</span>
             <input type="file" id="file-input" accept=".json, .csv, .pdf, .txt, .png, .jpg, .jpeg, .webp">
             
             <!-- Loading indicator for upload -->
@@ -42,20 +42,38 @@
               <span id="loading-text" style="font-size: 0.8125rem;">Processing file...</span>
             </div>
           </div>
-          <div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.3;">
-            • <strong>Direct Import:</strong> JSON, CSV<br>
-            • <strong>AI Question Extraction:</strong> PDF, TXT, Images (PNG, JPG, JPEG, WEBP)
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.3;">
+            CSV and JSON import directly.<br>
+            PDF, text and images use Gemini.
           </div>
         </div>
         
+        <!-- Controls & Presets -->
+        <div>
+          <div class="sidebar-section-title">Tools</div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <button class="btn-secondary" id="btn-add-custom-q" style="width: 100%; justify-content: center;">
+              <i data-lucide="plus-circle"></i> New question
+            </button>
+            <button class="btn-secondary" id="btn-extract-image" style="width: 100%; justify-content: center;">
+              <i data-lucide="image"></i> Import from image
+            </button>
+            <button class="btn-secondary" id="btn-auto-generate" style="width: 100%; justify-content: center;">
+              <i data-lucide="cpu"></i> Build from bank
+            </button>
+            <button class="btn-secondary" id="btn-backup-restore" style="width: 100%; justify-content: center;">
+              <i data-lucide="database"></i> Backup and restore
+            </button>
+          </div>
+        </div>
         <!-- API Setup Panel -->
         <div class="ai-config-box">
-          <div class="sidebar-section-title" style="margin-bottom: 0.5rem;">AI Extraction Engine</div>
+          <div class="sidebar-section-title" style="margin-bottom: 0.5rem;">Gemini settings</div>
           <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-            Provide a Gemini API Key to enable advanced AI parsing of exam layouts, questions, and images.
+            Add a key to extract questions from documents and images.
           </p>
           <div class="api-key-input-container">
-            <input type="password" id="gemini-key-input" placeholder="Paste Gemini API Key...">
+            <input type="password" id="gemini-key-input" placeholder="Gemini API key">
             <button class="btn-icon" id="save-key-btn" title="Save API Key">
               <i data-lucide="key"></i>
             </button>
@@ -63,24 +81,6 @@
           <div id="key-status-text" style="font-size: 0.7rem; margin-top: 0.35rem; display: none;"></div>
         </div>
         
-        <!-- Controls & Presets -->
-        <div>
-          <div class="sidebar-section-title">Quick Actions</div>
-          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-            <button class="btn-secondary" id="btn-add-custom-q" style="width: 100%; justify-content: center;">
-              <i data-lucide="plus-circle"></i> Add Custom Question
-            </button>
-            <button class="btn-secondary" id="btn-extract-image" style="width: 100%; justify-content: center;">
-              <i data-lucide="image"></i> Extract from Image
-            </button>
-            <button class="btn-secondary" id="btn-auto-generate" style="width: 100%; justify-content: center;">
-              <i data-lucide="cpu"></i> Build from bank
-            </button>
-            <button class="btn-secondary" id="btn-backup-restore" style="width: 100%; justify-content: center;">
-              <i data-lucide="database"></i> Backup / Restore (JSON)
-            </button>
-          </div>
-        </div>
       </div>
     </aside>
     
@@ -98,7 +98,7 @@
           </button>
           <div class="top-nav-title">
             <h1 id="paper-main-title">AuraPaper</h1>
-            <p id="paper-main-subtitle">Build, customize, and export printable exams</p>
+            <p id="paper-main-subtitle">Question paper editor</p>
           </div>
         </div>
         <div class="nav-actions">
@@ -114,40 +114,40 @@
       <nav class="tools" aria-label="Teaching tools"><button data-page="overview">Dashboard</button><button data-page="scores">Scores</button><button data-page="books">Textbooks</button></nav>
       <button id="model-open" class="model-launch">
         <span class="paper-symbol"><i data-lucide="file-text"></i></span>
-        <span><strong>Generate a model paper</strong><small>Class 10 · Maths or Physics · Offline</small></span>
-        <i data-lucide="chevron-right"></i>
+        <span><strong>Model paper</strong><small>Class 10 · Mathematics and Physics</small></span>
+        <span class="launch-label">Create</span><i data-lucide="chevron-right"></i>
       </button>
       <!-- Mobile View switcher tabs -->
       <div class="workspace-tabs" id="workspace-tabs">
         <button class="workspace-tab active" data-tab="bank">
           <i data-lucide="archive"></i>
-          <span>Question Bank</span>
+          <span>Question bank</span>
         </button>
         <button class="workspace-tab" data-tab="canvas">
           <i data-lucide="file-text"></i>
-          <span>Paper Canvas</span>
+          <span>Paper editor</span>
         </button>
       </div>
       
       <!-- Split Pane (Bank | Canvas) -->
       <div class="split-pane" id="workspace-split-pane">
         
-        <!-- Left Pane: Question Bank -->
+        <!-- Left Pane: Question bank -->
         <section class="pane-left">
           <div class="pane-header">
             <div class="pane-header-title">
               <i data-lucide="archive"></i>
-              <span>Question Bank</span>
+              <span>Question bank</span>
               <span id="bank-count-badge" class="badge" style="background-color: var(--primary); color: white; margin-left: 0.5rem;">15</span>
             </div>
             <button class="btn-card" id="btn-clear-bank" title="Clear all questions in the bank" style="font-size: 0.75rem; display: flex; align-items: center; gap: 0.25rem; color: var(--danger);">
-              <i data-lucide="trash-2"></i> Clear Bank
+              <i data-lucide="trash-2"></i> Clear bank
             </button>
           </div>
           
           <!-- Bank filters -->
           <div class="bank-filters">
-            <div class="quick"><button class="btn-primary" id="new-question">＋ New question</button><button class="btn-secondary" id="build-paper">From bank</button><button class="btn-secondary" id="filters" aria-expanded="false">Filters</button></div>
+            <div class="quick"><button class="btn-primary" id="new-question">+ New question</button><button class="btn-secondary" id="build-paper">From bank</button><button class="btn-secondary" id="filters" aria-expanded="false">Filters</button></div>
             <div class="search-box">
               <i data-lucide="search"></i>
               <input type="text" id="search-input" placeholder="Search questions or topics...">
@@ -179,12 +179,12 @@
           </div>
         </section>
         
-        <!-- Right Pane: Paper Canvas Editor -->
+        <!-- Right Pane: Paper editor Editor -->
         <section class="pane-right">
           <div class="pane-header">
             <div class="pane-header-title">
               <i data-lucide="file-text"></i>
-              <span>Question Paper Canvas</span>
+              <span>Paper editor</span>
             </div>
             <button class="btn-card" id="btn-clear-canvas" title="Clear Canvas" style="color: var(--danger);">
               <i data-lucide="trash-2"></i>
@@ -200,11 +200,11 @@
                 <div class="paper-input-group">
                   <div class="paper-input-single">
                     <label for="meta-school">Institution Name</label>
-                    <input type="text" id="meta-school" placeholder="e.g., Apex Academy of Sciences" value="Apex Academy of Sciences">
+                    <input type="text" id="meta-school" placeholder="School or college" value="Apex Academy of Sciences">
                   </div>
                   <div class="paper-input-single">
                     <label for="meta-exam">Exam Title</label>
-                    <input type="text" id="meta-exam" placeholder="e.g., Terminal Examination 2026" value="Terminal Examination 2026">
+                    <input type="text" id="meta-exam" placeholder="Exam title" value="Terminal Examination 2026">
                   </div>
                 </div>
                 
@@ -271,7 +271,7 @@
               <div class="stat-icon"><i data-lucide="trending-up"></i></div>
               <div class="stat-info">
                 <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem;">
-                  <span class="stat-val" style="font-size: 0.8125rem;">Difficulty Ratio</span>
+                  <span class="stat-val" id="difficulty-label" style="font-size: 0.8125rem;">Marks by difficulty</span>
                 </div>
                 <div class="stat-distribution" id="difficulty-dist">
                   <div class="dist-bar dist-easy" style="width: 33%" title="Easy: 33%"></div>
@@ -404,7 +404,7 @@
   <div class="modal-overlay" id="q-modal-overlay">
     <div class="modal" style="max-width: 600px;">
       <div class="modal-header">
-        <h3 id="q-modal-title">Add Custom Question</h3>
+        <h3 id="q-modal-title">New question</h3>
         <button class="modal-close" onclick="closeModal('q-modal-overlay')">&times;</button>
       </div>
       <div class="modal-body">
@@ -518,7 +518,7 @@
   </div>
 
   <dialog id="model" aria-labelledby="model-title">
-    <header><div><small>CLASS 10 &nbsp; / &nbsp; OFFLINE</small><h2 id="model-title">Model paper</h2></div>
+    <header><div><small>Class 10 · Offline</small><h2 id="model-title">Model paper</h2></div>
       <button id="model-close" aria-label="Close model paper">×</button></header>
     <div class="model-body">
       <label for="model-subject">Subject</label>
@@ -544,7 +544,7 @@
       </div>
       <div class="modal-body">
         <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5;">
-          Automatically generate structured sections from the Question Bank based on your criteria.
+          Automatically generate structured sections from the Question bank based on your criteria.
         </p>
         
         <div class="form-group">
@@ -577,7 +577,7 @@
         </div>
         
         <p style="font-size: 0.75rem; color: var(--text-muted);">
-          Note: This selects the closest matching combination of questions currently in your Question Bank.
+          Note: This selects the closest matching combination of questions currently in your Question bank.
         </p>
       </div>
       <div class="modal-footer">

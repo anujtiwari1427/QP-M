@@ -121,6 +121,7 @@ function saveState() {
 // UI Initialization
 function initTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
+  document.querySelector('meta[name="theme-color"]').content = state.theme === 'dark' ? '#101010' : '#fafafa';
   const themeBtn = document.getElementById('theme-toggle');
   if (state.theme === 'dark') {
     themeBtn.innerHTML = '<i data-lucide="sun"></i>';
@@ -894,9 +895,9 @@ function renderQuestionBank() {
   if (!state.bankQuestions.length) {
     container.innerHTML = `
       <div class="start-bank">
-        <i data-lucide="file-text"></i>
-        <h2>Build your question bank</h2>
-        <p>Write your first question or import a file. Then use the plus button to add questions to your paper.</p>
+        <i data-lucide="papers"></i>
+        <h2>No questions yet</h2>
+        <p>Add a question, import a file or start with a model paper.</p>
         <button class="btn-secondary" id="start-import">Import questions</button>
       </div>`;
     document.getElementById('start-import').onclick = () => document.getElementById('file-input').click();
@@ -1339,13 +1340,13 @@ function renderStats() {
   const statusLabel = document.getElementById('stat-marks-status');
   if (totalMarks === parseInt(target)) {
     statusLabel.style.color = 'var(--success)';
-    statusLabel.textContent = "Perfect Tally";
+    statusLabel.textContent = "Target met";
   } else if (totalMarks > parseInt(target)) {
     statusLabel.style.color = 'var(--danger)';
-    statusLabel.textContent = `Excess by ${totalMarks - target}`;
+    statusLabel.textContent = `${totalMarks - target} over`;
   } else {
     statusLabel.style.color = 'var(--warning)';
-    statusLabel.textContent = `Deficit by ${target - totalMarks}`;
+    statusLabel.textContent = `${target - totalMarks} remaining`;
   }
 
   // Difficulty Distribution CSS ratios
@@ -1355,6 +1356,10 @@ function renderStats() {
   const hardPct = (hardCount / totalDiff * 100).toFixed(0);
 
   const meter = document.getElementById('difficulty-dist');
+  document.getElementById('difficulty-label').textContent =
+    totalMarks ? `Easy ${easyCount} · Med ${mediumCount} · Hard ${hardCount}` : 'Marks by difficulty';
+  meter.setAttribute('aria-label',`Marks by difficulty. Easy ${easyCount}, medium ${mediumCount}, hard ${hardCount}`);
+  meter.setAttribute('role','img');
   meter.querySelector('.dist-easy').style.width = `${easyPct}%`;
   meter.querySelector('.dist-easy').title = `Easy: ${easyPct}% (${easyCount} pts)`;
   meter.querySelector('.dist-medium').style.width = `${medPct}%`;
@@ -1389,7 +1394,7 @@ function showToast(message, type = "info") {
   setTimeout(() => {
     toast.classList.remove('active');
     setTimeout(() => toast.remove(), 300);
-  }, 4000);
+  }, type === "success" ? 1800 : 4000);
 }
 
 // // Custom Source Upload handler (handles JSON, CSV, PDF, TXT, Images)
