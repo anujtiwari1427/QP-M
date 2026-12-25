@@ -5,14 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AuraPaper — Premium Question Paper Maker</title>
   
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  
+  <script src="icons.js"></script>
+  <meta name="theme-color" content="#112630">
   
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -35,10 +29,10 @@
       <div class="sidebar-content">
         <!-- Document Upload Section -->
         <div>
-          <div class="sidebar-section-title">Upload Questions / Source</div>
+          <div class="sidebar-section-title">Question sources</div>
           <div class="dropzone" id="upload-dropzone">
             <i data-lucide="file-up" class="dropzone-icon"></i>
-            <span class="dropzone-text">Upload Custom File</span>
+            <span class="dropzone-text">Import questions</span>
             <span class="dropzone-subtext">Drag & drop or browse</span>
             <input type="file" id="file-input" accept=".json, .csv, .pdf, .txt, .png, .jpg, .jpeg, .webp">
             
@@ -148,6 +142,7 @@
           
           <!-- Bank filters -->
           <div class="bank-filters">
+            <div class="quick"><button class="btn-primary" id="new-question">＋ New question</button><button class="btn-secondary" id="build-paper">Auto build</button><button class="btn-secondary" id="filters" aria-expanded="false">Filters</button></div>
             <div class="search-box">
               <i data-lucide="search"></i>
               <input type="text" id="search-input" placeholder="Search questions or topics...">
@@ -295,16 +290,16 @@
     <div class="print-preview-header">
       <div style="display: flex; align-items: center; gap: 1rem; color: white;">
         <button class="btn-secondary" id="btn-close-preview" style="color: white; border-color: rgba(255,255,255,0.2);">
-          <i data-lucide="arrow-left"></i> Back to Editor
+          <i data-lucide="arrow-left"></i> Back
         </button>
-        <span style="font-weight: 600; font-size: 1.1rem;">Print & PDF Export Panel</span>
+        <span style="font-weight: 600; font-size: 1.1rem;">Export paper</span>
       </div>
       <div style="display: flex; gap: 0.75rem;">
         <button class="btn-secondary" id="btn-export-word" style="color: white; border-color: rgba(255,255,255,0.2);">
-          <i data-lucide="file-text"></i> Export as Word
+          <i data-lucide="file-text"></i> Word
         </button>
         <button class="btn-primary" id="btn-trigger-print">
-          <i data-lucide="printer"></i> Print / Save as PDF
+          <i data-lucide="printer"></i> Print / PDF
         </button>
       </div>
     </div>
@@ -610,5 +605,6 @@
   <!-- Main JavaScript File -->
   <script src="app.js"></script>
   <script src="workspace.js"></script>
+  <script src="mobile.js"></script>
 </body>
 </html>
