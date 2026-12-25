@@ -1,3 +1,5 @@
+**[Download AuraPaper.apk](https://raw.githubusercontent.com/anujtiwari1427/QP-M/main/AuraPaper.apk)** · Android 8.0 or later
+
 # QP-M — AuraPaper Question Paper Maker
 
 A premium, AI-powered web application for creating professional examination papers from images and PDFs.
