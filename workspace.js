@@ -181,6 +181,7 @@
     make(body,'h2','Textbook library');
     make(body,'p','PDF or TXT · up to 20 MB. Saved in this browser. Use books you have permission to process.');
     if(!window.PaperDevice){
+      make(body,'p','Open a PDF with the chapter picker to create a paper without an API key.');
       const web=make(body,'section','','web-book');
       const url=make(web,'input');
       url.type='url'; url.placeholder='https://…/textbook.pdf';
@@ -235,18 +236,48 @@
               const file=await books('get',name);
               if(version!==revision||!desk.open)return;
               await mod.selectChapters({desk,body,make,button,file,back:()=>show('books'),
-                add:items=>{
+                add:(items,asPaper)=>{
                   const updated=items.concat(state.bankQuestions);
-                  localStorage.setItem('aura_question_bank',JSON.stringify(updated));
+                  const changes={aura_question_bank:updated};
+                  if(asPaper){
+                    const labels={mcq:'Multiple choice',fill:'Fill in the blanks',short:'Short answers',long:'Long answers'};
+                    const total=items.reduce((n,q)=>n+q.marks,0);
+                    changes.aura_paper_sections=Object.keys(labels).filter(t=>items.some(q=>q.type===t)).map((t,i)=>({
+                      id:'book-'+Date.now()+'-'+i,title:'Section '+'ABCD'[i]+' – '+labels[t],
+                      questionIds:items.filter(q=>q.type===t).map(q=>q.id)
+                    }));
+                    changes.aura_paper_meta={...state.paperMeta,exam:'Chapter practice',subject:items[0].subject,
+                      targetMarks:total,time:Math.max(5,Math.ceil(total*2/5)*5)+' minutes',
+                      instructions:['Answer all questions.']};
+                  }
+                  const undo=[];
+                  try{
+                    for(const [key,value] of Object.entries(changes)){
+                      const old=localStorage.getItem(key);
+                      localStorage.setItem(key,JSON.stringify(value));
+                      undo.push([key,old]);
+                    }
+                  }catch(e){
+                    undo.reverse().forEach(([key,old])=>old===null?localStorage.removeItem(key):localStorage.setItem(key,old));
+                    throw e;
+                  }
                   state.bankQuestions=updated;
                   populateFilters();
                   for(const id of ['search-input','filter-type','filter-difficulty'])document.getElementById(id).value='';
                   document.getElementById('filters').textContent='Filters';
                   renderQuestionBank();
                   desk.close();
-                  document.getElementById('studio-bank').click();
+                  if(asPaper){
+                    loadState();
+                    renderPaperCanvas();
+                    renderStats();
+                    document.dispatchEvent(new Event('paper-restored'));
+                    document.getElementById('exam-details').open=false;
+                    document.getElementById('studio-edit').click();
+                    document.querySelector('.editor-canvas-container').scrollTop=0;
+                  }else document.getElementById('studio-bank').click();
                   document.getElementById('bank-question-list').scrollTop=0;
-                  showToast(items.length+' questions added to your bank.','success');
+                  showToast(asPaper?'Paper ready. Review details before printing.':items.length+' questions added to your bank.','success');
                 }});
             }catch(e){info.textContent=e.message;}
             finally{start.disabled=false;}
