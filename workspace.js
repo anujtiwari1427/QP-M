@@ -226,3 +226,97 @@
     } catch(e) {status.textContent='Browser storage unavailable. '+e.message;}
   }
 })();
+
+// Home and editor share the existing paper state and native file controls.
+document.addEventListener('DOMContentLoaded', () => {
+  const get = id => document.getElementById(id);
+  const studio = get('studio');
+  const editor = document.querySelector('.app-container');
+  const details = get('exam-details');
+  const theme = get('studio-theme');
+  const sheet=studio.querySelector('.proof-sheet');
+  const sample=sheet.innerHTML;
+  function renderDraft(){
+    sheet.textContent='';
+    const meta=state.paperMeta;
+    function line(tag,value){
+      const child=document.createElement(tag);
+      child.textContent=value;
+      sheet.append(child);
+      return child;
+    }
+    line('div',meta.grade || 'DRAFT').className='proof-line';
+    line('b',meta.subject || meta.exam || 'Question paper');
+    line('div',[meta.time,meta.targetMarks && meta.targetMarks+' marks'].filter(Boolean).join(' · ')).className='proof-line';
+    line('hr','');
+    const section=state.paperSections.find(item=>item.questionIds.length);
+    if(!section)return;
+    line('strong',section.title);
+    section.questionIds.slice(0,4).forEach((id,i)=>{
+      const question=state.bankQuestions.find(q=>q.id===id);
+      if(question)line('p',(i+1)+'. '+question.question.slice(0,110));
+    });
+  }
+  const counts = () => state.paperSections.reduce((n,section)=>n+section.questionIds.length,0);
+  function updateDetails() {
+    const m = state.paperMeta;
+    get('exam-summary').textContent = [m.subject,m.grade,m.time,m.targetMarks && m.targetMarks+' marks'].filter(Boolean).join(' · ');
+  }
+  function syncTheme() {
+    theme.innerHTML=get('theme-toggle').innerHTML;
+  }
+  function refresh() {
+    const n=counts(), size=state.bankQuestions.length;
+    const draft=n>0 || !!localStorage.getItem('aura_paper_meta') && state.paperMeta.exam!=='New question paper';
+    if(draft)renderDraft(); else sheet.innerHTML=sample;
+    studio.querySelector('.eyebrow').textContent=draft?'Current paper':'Paper studio';
+    get('studio-title').textContent=draft ? state.paperMeta.exam || 'Untitled paper' : 'Create a question paper';
+    get('studio-description').textContent=draft ?
+      [state.paperMeta.grade,n+' question'+(n===1?'':'s'),get('stat-marks-tally').textContent+' marks',state.paperMeta.time].filter(Boolean).join('  ·  '):
+      'Write your own questions, import a file or start with a Class 10 model paper.';
+    get('studio-edit').querySelector('span').textContent=draft?'Continue editing':'Open editor';
+    get('studio-count').textContent=size ? size+' question'+(size===1?'':'s') : 'Add or edit questions';
+    syncTheme();
+    updateDetails();
+  }
+  function route(){
+    const editing=location.hash==='#editor';
+    studio.hidden=editing;
+    editor.hidden=!editing;
+    refresh();
+    if(!editing) {
+      get('sidebar-overlay').click();
+      document.querySelectorAll('.modal-overlay.active,.print-preview-overlay.active').forEach(el=>el.classList.remove('active'));
+    }
+  }
+  function edit(tab){
+    location.hash='editor';
+    route();
+    document.querySelector('[data-tab="'+tab+'"]').click();
+  }
+  get('studio-return').onclick=()=>{location.hash='home';route();};
+  get('studio-edit').onclick=()=>edit('canvas');
+  get('studio-bank').onclick=()=>edit('bank');
+  get('studio-import').onclick=()=>{edit('bank');get('file-input').click();};
+  get('studio-model').onclick=()=>get('model-open').click();
+  get('studio-backup').onclick=()=>get('btn-backup-restore').click();
+  theme.onclick=()=>{get('theme-toggle').click();syncTheme();};
+  studio.querySelectorAll('[data-tool]').forEach(button=>{
+    button.onclick=()=>document.querySelector('.workspace-wrapper [data-page="'+button.dataset.tool+'"]').click();
+  });
+  get('model-create').addEventListener('click',()=>{
+    if(get('model').open)return;
+    details.open=false;
+    edit('canvas');
+  });
+  get('paper-meta-form').addEventListener('input',updateDetails);
+  get('paper-meta-form').onsubmit=e=>e.preventDefault();
+  details.open=counts()===0;
+  document.addEventListener('paper-restored',()=>{
+    get('paper-main-title').textContent=state.paperMeta.exam||'AuraPaper';
+    refresh();
+  });
+  window.addEventListener('hashchange',route);
+  window.addEventListener('pageshow',refresh);
+  route();
+});
