@@ -31,6 +31,7 @@
   });
 
   function show(target) {
+    desk.dispatchEvent(new Event('leave-tool'));
     page = target;
     revision++;
     body.replaceChildren();
@@ -178,7 +179,28 @@
   }
   async function library(version) {
     make(body,'h2','Textbook library');
-    make(body,'p','PDF or TXT · up to 20 MB each. Saved in this browser until removed or site data is cleared. Extraction sends the selected book to Gemini.');
+    make(body,'p','PDF or TXT · up to 20 MB. Saved in this browser. Use books you have permission to process.');
+    if(!window.PaperDevice){
+      const web=make(body,'section','','web-book');
+      const url=make(web,'input');
+      url.type='url'; url.placeholder='https://…/textbook.pdf';
+      url.setAttribute('aria-label','Direct HTTPS link to a PDF');
+      const notice=make(web,'p','Paste a direct PDF link, including an NCERT chapter link.');
+      notice.setAttribute('role','status');
+      const fetchBook=button(web,'Fetch PDF',async()=>{
+        fetchBook.disabled=true;
+        notice.textContent='Downloading PDF…';
+        try{
+          const mod=await import('./chapters.js');
+          const file=await mod.downloadBook(url.value.trim());
+          if(version!==revision||!desk.open)return;
+          if(await books('getKey',file.name) && !confirm('Replace '+file.name+'?')){notice.textContent='Import cancelled.';return;}
+          await books('put',file,file.name);
+          if(version===revision)show('books');
+        }catch(e){notice.textContent=e.message;}
+        finally{fetchBook.disabled=false;}
+      },'action');
+    }
     picker(body,'Upload textbook','.pdf,.txt',async file=>{
       if (!/\.(pdf|txt)$/i.test(file.name) || !file.size || file.size>20000000)
         throw Error('Choose a nonempty PDF or TXT up to 20 MB.');
@@ -203,13 +225,40 @@
             catch(e){status.textContent=e.message;}
           });
         }
+        if(!window.PaperDevice && /\.pdf$/i.test(name)){
+          const start=button(actions,'Select chapters',async()=>{
+            start.disabled=true;
+            const info=card.querySelector('p');
+            info.textContent='Opening PDF…';
+            try{
+              const mod=await import('./chapters.js');
+              const file=await books('get',name);
+              if(version!==revision||!desk.open)return;
+              await mod.selectChapters({desk,body,make,button,file,back:()=>show('books'),
+                add:items=>{
+                  const updated=items.concat(state.bankQuestions);
+                  localStorage.setItem('aura_question_bank',JSON.stringify(updated));
+                  state.bankQuestions=updated;
+                  populateFilters();
+                  for(const id of ['search-input','filter-type','filter-difficulty'])document.getElementById(id).value='';
+                  document.getElementById('filters').textContent='Filters';
+                  renderQuestionBank();
+                  desk.close();
+                  document.getElementById('studio-bank').click();
+                  document.getElementById('bank-question-list').scrollTop=0;
+                  showToast(items.length+' questions added to your bank.','success');
+                }});
+            }catch(e){info.textContent=e.message;}
+            finally{start.disabled=false;}
+          },'action');
+        }
         action('Download',async()=>{
           const file=await books('get',name);
           const a=document.createElement('a');
           a.href=URL.createObjectURL(file); a.download=name; a.click();
           setTimeout(()=>URL.revokeObjectURL(a.href),60000);
         });
-        action('Extract questions',async()=>{
+        action('Extract entire file',async()=>{
           if(!state.apiKey) {status.textContent='Set your Gemini API key in the sidebar first.';return;}
           if(!confirm('Send '+name+' to Gemini to extract questions?')) return;
           const file=await books('get',name);

@@ -1,0 +1,8 @@
+{
+  "name": "aurapaper",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html styles.css app.js icons.js mobile.js model.js workspace.js chapters.js dist/ && cp node_modules/pdfjs-dist/legacy/build/pdf.min.mjs node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs dist/ && cp -R node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts dist/ && cp node_modules/pdfjs-dist/LICENSE dist/pdf-license.txt"
+  },
+  "dependencies": {"pdfjs-dist":"4.10.38"}
+}
