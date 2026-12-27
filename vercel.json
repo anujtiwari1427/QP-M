@@ -1,0 +1,5 @@
+{
+  "installCommand": "npm ci --ignore-scripts --omit=optional",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
+}
