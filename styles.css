@@ -2375,3 +2375,4 @@ i[data-lucide]{display:inline-flex;width:1.15em;height:1.15em;vertical-align:mid
 #desk button:disabled{opacity:.55;cursor:wait}
 #desk .chapter-form input{margin:8px 0 14px}
 #desk section+button{margin-top:14px}
+#desk .chapter-form label[hidden]{display:none} #desk .chapter-save{margin-top:16px}
