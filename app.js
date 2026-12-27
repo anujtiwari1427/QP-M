@@ -483,6 +483,10 @@ function setupEventListeners() {
 
   if (mobileMenuBtn && sidebar) {
     mobileMenuBtn.addEventListener('click', () => {
+      if(window.innerWidth>1024){
+        sidebar.classList.remove('collapsed');
+        return;
+      }
       sidebar.classList.toggle('active');
       if (overlay) overlay.classList.toggle('active');
     });
@@ -560,7 +564,7 @@ function updateKeyStatus(hasKey) {
 function toggleTheme() {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   initTheme();
-  saveState();
+  localStorage.setItem('aura_theme',state.theme);
   window.lucide?.createIcons();
 }
 
@@ -1887,6 +1891,7 @@ function importBackupJSON(e) {
         renderPaperCanvas();
         renderStats();
         saveState();
+        document.dispatchEvent(new Event("paper-restored"));
         showToast("Backup imported successfully!", "success");
       } else {
         showToast("Invalid backup JSON structure.", "error");

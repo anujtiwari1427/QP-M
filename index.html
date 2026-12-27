@@ -11,6 +11,64 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <main id="studio" hidden>
+    <header class="studio-bar">
+      <div class="studio-width">
+        <div class="logo"><i data-lucide="papers"></i>AuraPaper</div>
+        <nav aria-label="Workspace">
+          <button data-tool="overview">Dashboard</button>
+          <button data-tool="scores">Scores</button>
+          <button data-tool="books">Textbooks</button>
+        </nav>
+        <button id="studio-theme" aria-label="Switch color theme"></button>
+      </div>
+    </header>
+    <div class="studio-width studio-body">
+      <div class="studio-intro">
+        <div class="intro-copy">
+          <div class="eyebrow">Paper studio</div>
+          <h1 id="studio-title">Create a question paper</h1>
+          <p id="studio-description">Write your own questions, import a file or start with a Class 10 model paper.</p>
+          <div class="studio-actions">
+            <button id="studio-edit" class="btn-primary"><span>Open editor</span><i data-lucide="arrow-left"></i></button>
+            <button id="studio-model" class="btn-secondary">Model paper</button>
+          </div>
+        </div>
+        <div class="proof" aria-hidden="true">
+          <div class="proof-sheet">
+            <div class="proof-line"><span>CLASS X</span><span>SET A</span></div>
+            <b>Mathematics</b>
+            <div class="proof-line"><span>Time: 60 minutes</span><span>40 marks</span></div>
+            <hr>
+            <strong>Section A</strong>
+            <p>1. &nbsp; Find the value of <em>x</em> in the figure.</p>
+            <svg viewBox="0 0 220 90" width="100%" fill="none" stroke="currentColor">
+              <path d="M49 73H168V12Z M159 73v-9h9"/>
+              <g fill="currentColor" stroke="none" font-style="italic" font-size="12">
+                <text x="105" y="36">x</text><text x="102" y="86">12</text><text x="174" y="49">6</text>
+              </g>
+            </svg>
+            <p>2. &nbsp; Solve the equation 3<em>x</em> + 4 = 19.</p>
+            <p>3. &nbsp; Factorise <em>x</em>² − 9.</p>
+          </div>
+        </div>
+      </div>
+      <section aria-labelledby="workspace-title">
+        <div class="studio-heading"><h2 id="workspace-title">Workspace</h2><span>Stored on this device</span></div>
+        <div class="studio-grid">
+          <button id="studio-bank"><i data-lucide="archive"></i><span>Question bank<small id="studio-count">Manage questions</small></span></button>
+          <button id="studio-import"><i data-lucide="upload"></i><span>Import questions<small>CSV, JSON, PDF or images</small></span></button>
+          <button data-tool="scores"><i data-lucide="trending-up"></i><span>Student scores<small>Review a CSV score sheet</small></span></button>
+          <button data-tool="books"><i data-lucide="papers"></i><span>Textbooks<small>Manage PDF and text files</small></span></button>
+        </div>
+      </section>
+      <div class="studio-bottom">
+        <button data-tool="overview"><i data-lucide="eye"></i> View dashboard</button>
+        <button id="studio-backup"><i data-lucide="download"></i> Backup and restore</button>
+      </div>
+    </div>
+  </main>
+
 
   <div class="app-container">
     
@@ -93,6 +151,7 @@
       <!-- Top Nav -->
       <header class="top-nav">
         <div class="top-nav-left">
+          <button class="btn-icon-link" id="studio-return" aria-label="Back to workspace" title="Back to workspace"><i data-lucide="arrow-left"></i></button>
           <button class="btn-icon-link mobile-menu-btn" id="btn-mobile-menu" title="Toggle Sidebar">
             <i data-lucide="menu"></i>
           </button>
@@ -196,6 +255,8 @@
             <div class="editor-canvas" id="editor-canvas">
               
               <!-- Paper metadata headers -->
+              <details id="exam-details">
+                <summary><span>Paper details<small id="exam-summary"></small></span><i data-lucide="chevron-right"></i></summary>
               <form class="paper-meta-form" id="paper-meta-form">
                 <div class="paper-input-group">
                   <div class="paper-input-single">
@@ -235,6 +296,7 @@
                   <textarea id="meta-instructions" rows="3" placeholder="e.g., Answer all questions."></textarea>
                 </div>
               </form>
+              </details>
               
               <!-- Canvas Section Area -->
               <div id="paper-sections-container">
@@ -242,9 +304,9 @@
               </div>
               
               <!-- Add new Section button -->
-              <div class="add-section-btn" id="btn-add-section">
-                <i data-lucide="plus"></i> Add New Section
-              </div>
+              <button class="add-section-btn" id="btn-add-section">
+                <i data-lucide="plus"></i> Add section
+              </button>
               
             </div>
           </div>
